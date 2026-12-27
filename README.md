@@ -82,7 +82,7 @@ Open [Releases](https://github.com/dimnik70/watchpost-release/releases) and sele
 | **Linux** | Flatpak (`x86_64` / `aarch64`, GTK4 / libadwaita) | [OSTree Flatpak repo](https://repo.watchpost.app/flatpak/watchpost.flatpakref) (auto-updates) |
 | **iPhone & iPad** | iOS 17 or iPadOS 17 or later | TestFlight / App Store (on request during beta) |
 | **Android** | Android 8 or later | `.apk` (direct download) |
-| **Watchpost Station** | Linux `amd64` / `arm64` · `systemd` (4 GB+ RAM, USB SSD) | `.deb` / `.tar.gz`, signed `manifest.wpsm`, or install via app SSH |
+| **Watchpost Station** | Linux `amd64` / `arm64` · `systemd` (4 GB+ RAM, USB SSD) | [APT repo](https://repo.watchpost.app/apt/) (`.deb`), `.tar.gz`, signed `manifest.wpsm`, or SSH |
 | **Watchpost Hub** | Linux VPS `amd64` / `arm64` · `systemd` · public IP | Binary, signed `manifest.wphm`, or install via app SSH |
 
 ### Linux (Flatpak with automatic updates)
@@ -93,11 +93,19 @@ flatpak install --user https://repo.watchpost.app/flatpak/watchpost.flatpakref
 
 Updates arrive through `flatpak update` (or GNOME Software / KDE Discover).
 
+### Watchpost Station (Debian / Ubuntu APT repository)
+
+```sh
+sudo curl -fsSL https://repo.watchpost.app/apt/watchpost-release.gpg -o /etc/apt/keyrings/watchpost.gpg
+echo "deb [signed-by=/etc/apt/keyrings/watchpost.gpg] https://repo.watchpost.app/apt stable main" | sudo tee /etc/apt/sources.list.d/watchpost.list
+sudo apt update && sudo apt install watchpost-station
+```
+
 See the [download page](https://watchpost.app/download/) and [documentation](https://docs.watchpost.app/) for setup instructions.
 
 ## Verify a download
 
-Download files only from this official repository, [repo.watchpost.app](https://repo.watchpost.app/flatpak/), or [watchpost.app](https://watchpost.app/). Verify SHA-256 checksums published with each release before installing. The Linux Flatpak repository is GPG-signed (`E624CF7B6089D214`, public key at [watchpost-release.gpg](https://repo.watchpost.app/flatpak/watchpost-release.gpg)). Both server manifests (`manifest.wpsm` and `manifest.wphm`) are cryptographically signed and verified together with SHA-256 prior to unpacking.
+Download files only from this official repository, [repo.watchpost.app](https://repo.watchpost.app/flatpak/), or [watchpost.app](https://watchpost.app/). Verify SHA-256 checksums published with each release before installing. The Linux Flatpak and APT repositories are GPG-signed (`E624CF7B6089D214`, public key at [watchpost-release.gpg](https://repo.watchpost.app/flatpak/watchpost-release.gpg)). Both server manifests (`manifest.wpsm` and `manifest.wphm`) are cryptographically signed and verified together with SHA-256 prior to unpacking.
 
 ## Feedback and support
 
