@@ -79,17 +79,25 @@ Open [Releases](https://github.com/dimnik70/watchpost-release/releases) and sele
 | --- | --- | --- |
 | **macOS** | macOS 14 or later (Apple Silicon & Intel) | `.dmg` (direct download) |
 | **Windows** | Windows 10 or later (x64) | `.exe` (direct download) |
-| **Linux** | Flatpak (GTK4 / libadwaita) | Flatpak |
+| **Linux** | Flatpak (`x86_64` / `aarch64`, GTK4 / libadwaita) | [OSTree Flatpak repo](https://repo.watchpost.app/flatpak/watchpost.flatpakref) (auto-updates) |
 | **iPhone & iPad** | iOS 17 or iPadOS 17 or later | TestFlight / App Store (on request during beta) |
 | **Android** | Android 8 or later | `.apk` (direct download) |
 | **Watchpost Station** | Linux `amd64` / `arm64` · `systemd` (4 GB+ RAM, USB SSD) | `.deb` / `.tar.gz`, signed `manifest.wpsm`, or install via app SSH |
 | **Watchpost Hub** | Linux VPS `amd64` / `arm64` · `systemd` · public IP | Binary, signed `manifest.wphm`, or install via app SSH |
 
+### Linux (Flatpak with automatic updates)
+
+```sh
+flatpak install --user https://repo.watchpost.app/flatpak/watchpost.flatpakref
+```
+
+Updates arrive through `flatpak update` (or GNOME Software / KDE Discover).
+
 See the [download page](https://watchpost.app/download/) and [documentation](https://docs.watchpost.app/) for setup instructions.
 
 ## Verify a download
 
-Download files only from this official repository or [watchpost.app](https://watchpost.app/). Verify SHA-256 checksums published with each release before installing. Both server manifests (`manifest.wpsm` and `manifest.wphm`) are cryptographically signed and verified together with SHA-256 prior to unpacking.
+Download files only from this official repository, [repo.watchpost.app](https://repo.watchpost.app/flatpak/), or [watchpost.app](https://watchpost.app/). Verify SHA-256 checksums published with each release before installing. The Linux Flatpak repository is GPG-signed (`E624CF7B6089D214`, public key at [watchpost-release.gpg](https://repo.watchpost.app/flatpak/watchpost-release.gpg)). Both server manifests (`manifest.wpsm` and `manifest.wphm`) are cryptographically signed and verified together with SHA-256 prior to unpacking.
 
 ## Feedback and support
 
