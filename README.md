@@ -1,66 +1,108 @@
 # Watchpost
 
-[Русский](README.ru.md)
+[Русский](README.ru.md) · [watchpost.app](https://watchpost.app/) · [Documentation](https://docs.watchpost.app/) · [Releases](https://github.com/dimnik70/watchpost-release/releases)
 
-Watchpost brings cameras, video recorders, and the rest of your site infrastructure together in one application. Whether you manage one site or dozens for your clients, the information and tools you need are always within reach.
+A dedicated workspace for professionals who install and maintain video surveillance systems: every CCTV site in one app - setup, monitoring, and configuration sharing.
 
-## Built for each platform
+![Watchpost on macOS: multi-brand 14-camera live grid](screenshots/en/grid-demo.webp)
 
-Watchpost is designed for macOS, iPhone and iPad, Windows, Android, and Linux. Each app is built with its platform in mind, using a native interface and platform capabilities so it feels at home on the device you use. Linux is planned; availability and features vary by platform.
+> **This repository distributes Watchpost releases only** and contains no application source code.
+> **Public beta / alpha:** features evolve quickly and you may encounter bugs. Public downloads on the site will open next; meanwhile early access is available on request.
 
-## Different manufacturers, one app
+## Screenshots
 
-Work with equipment from different manufacturers in one place. Watchpost supports Hikvision, Xiongmai, Dahua, ONVIF, and OpenIPC, and the list of compatible equipment continues to grow with each release. Available features depend on the device, protocol, and platform; consult the release notes for current support.
+| Windows (WinUI 3) | Linux (GTK4 / libadwaita) |
+| --- | --- |
+| ![Watchpost on Windows](screenshots/en/windows-camera.webp) | ![Watchpost on Linux](screenshots/en/linux-camera.webp) |
+| **Unified Archive Timeline** | **Watchpost Station Archive** |
+| ![Archive timeline and MP4 export](screenshots/en/archive-demo.webp) | ![Local 24/7 recording from Station](screenshots/en/station-archive.webp) |
 
-For equipment from each supported manufacturer, Watchpost offers functionality comparable to the manufacturer's own applications.
+<p align="center">
+  <img src="screenshots/en/ios-camera-ptz.webp" alt="Watchpost on iPhone with PTZ controls" width="240" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/en/android-camera.webp" alt="Watchpost on Android with camera sets" width="240" />
+</p>
 
-## Your sites, organized
+## Built for all 5 platforms
 
-The device registry is more than a camera list: it brings cameras, recorders, routers, switches, wireless bridges, and UPS units together by site, along with the details you need to reach them.
+Native interfaces and hardware decoding on every device - no browser wrappers:
 
-- Discover cameras, recorders, and other active equipment on the local network.
-- Import lists of devices in batches from Excel or CSV.
-- Monitor device availability.
-- Share site information with clients or colleagues through Watchpost Inbox or another convenient method.
+- **macOS** (SwiftUI, VideoToolbox)
+- **Windows** (WinUI 3)
+- **Linux** (GTK4 / libadwaita, Flatpak)
+- **iPhone & iPad** (SwiftUI)
+- **Android** (Jetpack Compose)
 
-## Remote access with Watchpost Hub
+Plus two optional Linux server components: **Watchpost Station** and **Watchpost Hub**.
 
-Watchpost Hub is designed to connect sites to the app without exposing device ports or requiring a public IP address at the site. Sites connect outward to the Hub, and Watchpost selects an available route so you can open a camera remotely much as you would on the local network.
+## Supported brands and protocols
 
-There are two options: a Hub on your own VPS, installed from the app, or a ready-to-use Hub operated by Watchpost. With Inbox, you can send a site package to a colleague or client, who can accept it in the app. Hub capabilities and the availability of the hosted service continue to evolve.
+| Brand / Protocol | Connection | Status |
+| --- | --- | --- |
+| **Hikvision** | `ISAPI` · `HiWatch` · `Hik-Connect` | Supported |
+| **Dahua** | Live view & archive | Partial |
+| **Xiongmai** | `DVRIP` · `Cloud ID` | Supported |
+| **ONVIF** | `Profile S` | Supported |
+| **Tuya** | `Smart Life` · `Cloud` | In development |
 
-**Watchpost is in alpha.** Features may change, and you may encounter errors. We welcome feedback as the app develops.
+Feature sets vary by device, protocol, and platform. See the [compatibility matrix](https://docs.watchpost.app/devices/) in the docs.
 
-This repository distributes Watchpost releases and contains no application source code. Visit [watchpost.app](https://watchpost.app/) to learn more about the project.
+## Installer tools & workspace
+
+- **Unified registry & profiles:** cameras, NVR/DVR recorders, routers, switches, wireless bridges, and UPS units organized per client or site. Separate profiles are available even on Free.
+- **Fast onboarding:** paste an IP plan from Excel, Numbers, or CSV; scan the local network (including remotely through a Station); add devices by IP, QR code, vendor cloud, or encrypted `.watchpost` file.
+- **Maps & floor plans:** place cameras on geographic maps and floor plans and launch live video right from the pin.
+- **Archive & settings:** unified day timeline with motion markers and MP4 export; native settings forms with before/after diff, automatic block backup, and configuration snapshots.
+- **Site handoff:** generate a clean PDF site passport and share encrypted site configurations with teammates or clients via built-in exchange or `.watchpost` packages.
+
+## Remote access without vendor cloud lock-in
+
+Choose the architecture that fits the site:
+
+- **Watchpost Station (Linux, Pro):** runs on an on-site mini-PC or headless server (Intel N100 or Raspberry Pi 5 with USB SSD). Combines an outbound E2EE gateway (works behind CGNAT/LTE with no public IP or port forwarding), media server, and 24/7 local recording to SSD. Pair via QR code or SSH with view/operator/admin roles.
+- **Watchpost Hub (your own VPS):** personal WireGuard / ZeroTier relay installed directly from the app over SSH, with automated router setup for MikroTik (RouterOS 7), OpenWrt, and Keenetic.
+
+## Editions
+
+- **Free** - free forever, no sign-in required: live view (including remote view via shared access), accept configurations, PTZ, device settings, maps, and profiles.
+- **Home** - unified archive timeline and MP4 export.
+- **Pro** - installer tools (Excel/CSV import, PDF report, config exchange, snapshots), self-hosted Hub SSH install & router automation, and Watchpost Station (Linux). **30-day free trial available.**
+- **Business** - for organizations and teams.
+
+One-time purchase per edition with the first year of *Updates & Services* included; purchased features keep working forever. Pricing is being finalized during public beta - see [watchpost.app/#pricing](https://watchpost.app/#pricing).
 
 ## Download and install
 
-Open [Releases](https://github.com/dimnik70/watchpost-release/releases) and choose a release for your platform. Alpha releases may be marked as pre-releases; open the release notes to find their downloads. The release notes provide the available files, installation instructions, and any release-specific requirements.
+Open [Releases](https://github.com/dimnik70/watchpost-release/releases) and select a release for your platform. Alpha/beta builds are marked as **pre-release**; open the release notes for files, checksums, and requirements.
 
-| Platform | Minimum system version | Installation |
+| Platform | Minimum system version | Package / Distribution |
 | --- | --- | --- |
-| macOS | macOS 14 | Download the macOS build and follow the release instructions. |
-| Windows | Windows 10, version 2004 (build 19041) | Download the Windows build and follow the release instructions. |
-| Android | Android 8 | Download the Android build and follow the release instructions for installing it. |
-| iPhone and iPad | iOS 17 or iPadOS 17 | Follow the distribution and installation instructions in the release notes. |
-| Linux | To be announced | Planned; release details will be published when available. |
+| **macOS** | macOS 14 or later (Apple Silicon & Intel) | `.dmg` (direct download) |
+| **Windows** | Windows 10 or later (x64) | `.exe` (direct download) |
+| **Linux** | Flatpak (GTK4 / libadwaita) | Flatpak |
+| **iPhone & iPad** | iOS 17 or iPadOS 17 or later | TestFlight / App Store (on request during beta) |
+| **Android** | Android 8 or later | `.apk` (direct download) |
+| **Watchpost Station** | Linux `amd64` / `arm64` · `systemd` (4 GB+ RAM, USB SSD) | `.deb` / `.tar.gz`, signed `manifest.wpsm`, or install via app SSH |
+| **Watchpost Hub** | Linux VPS `amd64` / `arm64` · `systemd` · public IP | Binary, signed `manifest.wphm`, or install via app SSH |
 
-Availability and features may differ between platforms. See the [download page](https://watchpost.app/download/) and [documentation](https://docs.watchpost.app/) for more information.
+See the [download page](https://watchpost.app/download/) and [documentation](https://docs.watchpost.app/) for setup instructions.
 
 ## Verify a download
 
-Download files from the official release page or the Watchpost website. If a release provides checksums or signature verification instructions, use those published with that release to verify the file before installing it.
+Download files only from this official repository or [watchpost.app](https://watchpost.app/). Verify SHA-256 checksums published with each release before installing. Both server manifests (`manifest.wpsm` and `manifest.wphm`) are cryptographically signed and verified together with SHA-256 prior to unpacking.
 
 ## Feedback and support
 
-- Report bugs and suggest improvements in [GitHub Issues](https://github.com/dimnik70/watchpost-release/issues).
-- Ask questions and share ideas in [GitHub Discussions](https://github.com/dimnik70/watchpost-release/discussions).
+- **Telegram:** [@dimnik](https://t.me/dimnik) (fastest way to discuss a pilot, beta access, or bug)
+- **Bug reports & feature requests:** [GitHub Issues](https://github.com/dimnik70/watchpost-release/issues)
+- **Questions & ideas:** [GitHub Discussions](https://github.com/dimnik70/watchpost-release/discussions)
+- **Support page:** [watchpost.app/support/](https://watchpost.app/support/)
 
-When reporting a problem, include your platform, OS version, Watchpost version, and steps to reproduce it. Please remove passwords and other private information from reports and logs.
+When reporting an issue, include your platform, OS version, Watchpost version, device brand/model/protocol, and steps to reproduce. Remove camera passwords and private data from reports and logs.
 
 ## License and terms
 
-Watchpost is proprietary software owned by Dmitrii Nikolaev. This repository does not contain the application source code. All rights are reserved.
+Watchpost is proprietary software owned by Dmitrii Nikolaev. This repository does not contain the application source code. All rights are reserved. See also the [Offer & EULA](https://watchpost.app/offer/).
 
 You may install and use Watchpost for personal and commercial purposes under the terms of your license. You may charge clients for installing, configuring, and supporting Watchpost. Organizations may keep an unmodified official installer in internal storage and deploy it to their own devices. Installers may also provide an unmodified official installer to a client for installation.
 
@@ -70,4 +112,4 @@ You may not modify Watchpost, reverse engineer, decompile, or disassemble it, at
 
 Good-faith security research is welcome within these limits. Please report vulnerabilities privately through [GitHub Security Advisories](https://github.com/dimnik70/watchpost-release/security/advisories), rather than in public issues, and allow time for investigation and a fix before disclosure. Private vulnerability reporting must be enabled for this repository before this channel is available.
 
-Third-party components may be subject to their own licenses. Full license terms and pricing will be added here.
+Third-party components may be subject to their own licenses.
